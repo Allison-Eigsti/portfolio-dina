@@ -1,13 +1,13 @@
 # Portfolio Dina
 
-Sitio web de portfolio de diseño gráfico, totalmente responsive, con un sistema de gestión de contenido (CMS) para mantener el portfolio actualizado.
+A fully responsive graphic design portfolio website with a content management system (CMS) to keep the portfolio up to date.
 
-El proyecto se divide en dos partes:
+The project is split into two parts:
 
-- **Backend:** API REST desarrollada con **Node.js, Express, MongoDB Atlas y Mongoose**.
-- **Frontend:** aplicación desarrollada con **React y Vite** que consume la API y que incluye tanto las páginas públicas del portfolio como un panel de administración protegido.
+- **Backend:** REST API built with **Node.js, Express, MongoDB Atlas and Mongoose**.
+- **Frontend:** application built with **React and Vite** that consumes the API and includes both the public portfolio pages and a protected admin panel.
 
-Las imágenes subidas desde el panel de administración se procesan con **Multer** y se almacenan en **Cloudinary**.
+Images uploaded from the admin panel are processed with **Multer** and stored in **Cloudinary**.
 
 ## Demo
 
@@ -16,16 +16,16 @@ Las imágenes subidas desde el panel de administración se procesan con **Multer
 
 ---
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
 
     subgraph Frontend["Frontend · React + Vite · Vercel"]
-        Public["Páginas públicas"]
-        Admin["Panel de administración"]
+        Public["Public pages"]
+        Admin["Admin panel"]
         Protected["ProtectedRoute"]
-        AuthCtx["AuthContext<br/>token en localStorage"]
+        AuthCtx["AuthContext<br/>token in localStorage"]
         ApiService["services/api.js"]
 
         Public --> ApiService
@@ -35,24 +35,24 @@ flowchart LR
 
     subgraph Backend["Backend · Express 5 · Vercel serverless"]
         Entry["api/index.js"]
-        Base["app.js<br/>conexión a BD · Helmet · CORS · JSON · Logger"]
-        Routes["Rutas<br/>/auth · /projects · /categories · /settings"]
-        Guards["authorization + requireAdmin<br/>solo rutas de escritura"]
-        Upload["Multer<br/>thumbnail e images"]
-        Controllers["Controladores"]
-        Models["Modelos Mongoose<br/>User · Project · Category · SiteSettings"]
+        Base["app.js<br/>DB connection · Helmet · CORS · JSON · Logger"]
+        Routes["Routes<br/>/auth · /projects · /categories · /settings"]
+        Guards["authorization + requireAdmin<br/>write routes only"]
+        Upload["Multer<br/>thumbnail and images"]
+        Controllers["Controllers"]
+        Models["Mongoose models<br/>User · Project · Category · SiteSettings"]
         CloudService["cloudinaryService"]
-        NotFound["Middleware 404"]
-        ErrorHandler["Gestor de errores 500"]
+        NotFound["404 middleware"]
+        ErrorHandler["500 error handler"]
 
         Entry --> Base --> Routes
-        Routes -->|"GET públicas"| Controllers
+        Routes -->|"Public GET"| Controllers
         Routes -->|"POST · PUT · PATCH · DELETE"| Guards
-        Guards -->|"con imágenes"| Upload --> Controllers
+        Guards -->|"with images"| Upload --> Controllers
         Guards --> Controllers
         Controllers --> Models
         Controllers --> CloudService
-        Routes -.->|"ruta inexistente"| NotFound
+        Routes -.->|"route not found"| NotFound
         Controllers -.->|"error"| ErrorHandler
     end
 
@@ -63,12 +63,12 @@ flowchart LR
     ApiService -->|"HTTP + JWT"| Entry
     Models --> DB
     CloudService --> Cloudinary
-    Seed -.->|"crea el administrador"| DB
+    Seed -.->|"creates the admin"| DB
 ```
 
 ---
 
-## Tecnologías utilizadas
+## Technologies Used
 
 ### Backend
 
@@ -83,7 +83,7 @@ flowchart LR
 - Helmet
 - CORS
 - slugify
-- Nodemon (desarrollo)
+- Nodemon (development)
 
 ### Frontend
 
@@ -93,65 +93,65 @@ flowchart LR
 - Tailwind CSS 4
 - oxlint
 
-### Herramientas y servicios
+### Tools and Services
 
-- Git y GitHub
+- Git and GitHub
 - Postman
 - Prettier
-- Vercel (despliegue del frontend y del backend)
+- Vercel (frontend and backend deployment)
 - MongoDB Atlas
 - Cloudinary
 
 ---
 
-## Estructura del proyecto
+## Project Structure
 
 ```text
 portfolio-dina/
 ├── backend/
 │   ├── api/
-│   │   └── index.js            # Punto de entrada para Vercel
+│   │   └── index.js            # Entry point for Vercel
 │   ├── src/
-│   │   ├── config/             # Conexión a MongoDB y Cloudinary
-│   │   ├── controllers/        # Lógica de cada recurso
-│   │   ├── middleware/         # Autorización, subida de archivos, logger y errores
-│   │   ├── models/             # Modelos de Mongoose y schema para imagenes
-│   │   ├── routes/             # Rutas de Express (auth, categoría, proyecto, congifuración del sitio)
-│   │   ├── services/           # Servicios (Cloudinary)
-│   │   └── app.js              # Configuración de Express
-│   ├── seed.js                 # Crea el usuario administrador
-│   ├── server.js               # Servidor para desarrollo local
+│   │   ├── config/             # MongoDB and Cloudinary connection
+│   │   ├── controllers/        # Logic for each resource
+│   │   ├── middleware/         # Authorization, file upload, logger and errors
+│   │   ├── models/             # Mongoose models and image schema
+│   │   ├── routes/             # Express routes (auth, category, project, site settings)
+│   │   ├── services/           # Services (Cloudinary)
+│   │   └── app.js              # Express configuration
+│   ├── seed.js                 # Creates the admin user
+│   ├── server.js               # Server for local development
 │   ├── .env.example
 │   └── package.json
 │
 └── frontend/
     ├── src/
-    │   ├── components/         # Componentes reutilizables
-    │   ├── context/            # Contexto de autenticación
-    │   ├── hooks/              # Hooks personalizados
-    │   ├── layouts/            # Layouts público y de administración
-    │   ├── pages/              # Páginas públicas y de administración
-    │   ├── services/           # Peticiones a la API (api.js)
+    │   ├── components/         # Reusable components
+    │   ├── context/            # Authentication context
+    │   ├── hooks/              # Custom hooks
+    │   ├── layouts/            # Public and admin layouts
+    │   ├── pages/              # Public and admin pages
+    │   ├── services/           # API requests (api.js)
     │   ├── App.jsx
     │   ├── main.jsx
-    │   └── router.jsx          # Definición de rutas
-    ├── vercel.json             # Reescritura de rutas para la SPA
+    │   └── router.jsx          # Route definitions
+    ├── vercel.json             # Route rewrites for the SPA
     └── package.json
 ```
 
 ---
 
-## Instalación
+## Installation
 
-### Requisitos previos
+### Prerequisites
 
-- Node.js 22 o superior (desarrollado con la versión 22.14.0)
+- Node.js 22 or higher (developed with version 22.14.0)
 - npm
 - Git
-- Una cuenta de [MongoDB Atlas](https://www.mongodb.com/atlas)
-- Una cuenta de [Cloudinary](https://cloudinary.com/)
+- A [MongoDB Atlas](https://www.mongodb.com/atlas) account
+- A [Cloudinary](https://cloudinary.com/) account
 
-### 1. Clonar el repositorio
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Allison-Eigsti/portfolio-dina.git
@@ -160,18 +160,18 @@ cd portfolio-dina
 
 ---
 
-## Configuración del backend
+## Backend Setup
 
-### 1. Instalar las dependencias
+### 1. Install dependencies
 
 ```bash
 cd backend
 npm install
 ```
 
-### 2. Configurar las variables de entorno
+### 2. Configure environment variables
 
-Copiar el archivo de ejemplo y completarlo:
+Copy the example file and fill it in:
 
 ```bash
 cp .env.example .env
@@ -180,267 +180,267 @@ cp .env.example .env
 ```env
 PORT=3000
 
-# Base de datos
-MONGO_URI=tu_cadena_de_conexion_de_mongodb
+# Database
+MONGO_URI=your_mongodb_connection_string
 
-# Autorización
-JWT_SECRET=tu_jwt_secret
+# Authorization
+JWT_SECRET=your_jwt_secret
 
-# Usuario administrador (lo crea el script de seed)
-ADMIN_NAME=tu_nombre
-ADMIN_EMAIL=tu_email
-ADMIN_PASSWORD=tu_contraseña
+# Admin user (created by the seed script)
+ADMIN_NAME=your_name
+ADMIN_EMAIL=your_email
+ADMIN_PASSWORD=your_password
 
-# Cadena de conexión de Cloudinary
+# Cloudinary connection string
 CLOUDINARY_URL=cloudinary://api_key:api_secret@cloud_name
 ```
 
-> El archivo `.env` contiene información sensible y no debe subirse a GitHub.
+> The `.env` file contains sensitive information and must not be uploaded to GitHub.
 
-| Variable         | Descripción                                                        |
-| ---------------- | ------------------------------------------------------------------ |
-| `PORT`           | Puerto del servidor en desarrollo local (por defecto `3000`).      |
-| `MONGO_URI`      | Cadena de conexión a MongoDB Atlas.                                |
-| `JWT_SECRET`     | Clave utilizada para firmar los tokens JWT.                        |
-| `ADMIN_NAME`     | Nombre del usuario administrador creado con el seed.               |
-| `ADMIN_EMAIL`    | Email del usuario administrador.                                   |
-| `ADMIN_PASSWORD` | Contraseña del usuario administrador (se guarda cifrada con bcrypt). |
-| `CLOUDINARY_URL` | Cadena de conexión de Cloudinary con las credenciales de la cuenta. |
+| Variable         | Description                                                      |
+| ---------------- | ---------------------------------------------------------------- |
+| `PORT`           | Server port in local development (default `3000`).               |
+| `MONGO_URI`      | MongoDB Atlas connection string.                                 |
+| `JWT_SECRET`     | Key used to sign JWT tokens.                                     |
+| `ADMIN_NAME`     | Name of the admin user created by the seed.                      |
+| `ADMIN_EMAIL`    | Admin user's email.                                              |
+| `ADMIN_PASSWORD` | Admin user's password (stored encrypted with bcrypt).            |
+| `CLOUDINARY_URL` | Cloudinary connection string containing the account credentials. |
 
 ### 3. MongoDB Atlas
 
-1. Crear una cuenta en MongoDB Atlas.
-2. Crear un clúster.
-3. Crear un usuario para la base de datos.
-4. Configurar las direcciones IP permitidas (para Vercel hay que permitir el acceso desde cualquier IP, `0.0.0.0/0`).
-5. Copiar la cadena de conexión y añadirla a `MONGO_URI`.
+1. Create a MongoDB Atlas account.
+2. Create a cluster.
+3. Create a database user.
+4. Configure the allowed IP addresses (for Vercel, access must be allowed from any IP, `0.0.0.0/0`).
+5. Copy the connection string and add it to `MONGO_URI`.
 
-Ejemplo:
+Example:
 
 ```env
-MONGO_URI=mongodb+srv://usuario:contraseña@cluster.mongodb.net/portfolioDina
+MONGO_URI=mongodb+srv://user:password@cluster.mongodb.net/portfolioDina
 ```
 
 ### 4. Cloudinary
 
-1. Crear una cuenta en Cloudinary.
-2. Acceder al panel de control (_Dashboard_).
-3. Copiar la variable **API environment variable** (`CLOUDINARY_URL`).
-4. Añadirla al archivo `.env`.
+1. Create a Cloudinary account.
+2. Go to the _Dashboard_.
+3. Copy the **API environment variable** (`CLOUDINARY_URL`).
+4. Add it to the `.env` file.
 
-### 5. Crear el usuario administrador
+### 5. Create the admin user
 
-La aplicación no tiene una ruta de registro, ya que solo existe un administrador. Se crea una única vez con el script de seed, que utiliza las variables `ADMIN_NAME`, `ADMIN_EMAIL` y `ADMIN_PASSWORD`:
+The application has no registration route, since there is only one administrator. It is created once with the seed script, which uses the `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` variables:
 
 ```bash
 npm run seed
 ```
 
-Si el usuario ya existe, el script lo indica y no crea uno nuevo.
+If the user already exists, the script reports it and does not create a new one.
 
-### 6. Ejecutar el backend
+### 6. Run the backend
 
 ```bash
 npm run dev
 ```
 
-El servidor estará disponible en `http://localhost:3000`.
+The server will be available at `http://localhost:3000`.
 
-Scripts disponibles:
+Available scripts:
 
-| Script         | Descripción                                |
-| -------------- | ------------------------------------------ |
-| `npm run dev`  | Inicia el servidor con Nodemon.            |
-| `npm start`    | Inicia el servidor con Node.               |
-| `npm run seed` | Crea el usuario administrador.             |
+| Script         | Description                     |
+| -------------- | ------------------------------- |
+| `npm run dev`  | Starts the server with Nodemon. |
+| `npm start`    | Starts the server with Node.    |
+| `npm run seed` | Creates the admin user.         |
 
 ---
 
-## Configuración del frontend
+## Frontend Setup
 
-### 1. Instalar las dependencias
+### 1. Install dependencies
 
-Abrir una segunda terminal desde la raíz del proyecto:
+Open a second terminal from the project root:
 
 ```bash
 cd frontend
 npm install
 ```
 
-### 2. Configurar las variables de entorno
+### 2. Configure environment variables
 
-Crear un archivo `.env` dentro de `frontend`:
+Create a `.env` file inside `frontend`:
 
 ```env
 VITE_API_URL=http://localhost:3000
 ```
 
-Esta variable indica la URL base de la API. En producción debe apuntar a la API desplegada.
+This variable sets the API base URL. In production it must point to the deployed API.
 
-### 3. Ejecutar el frontend
+### 3. Run the frontend
 
 ```bash
 npm run dev
 ```
 
-El frontend estará disponible en `http://localhost:5173`.
+The frontend will be available at `http://localhost:5173`.
 
-Scripts disponibles:
+Available scripts:
 
-| Script            | Descripción                                   |
-| ----------------- | --------------------------------------------- |
-| `npm run dev`     | Inicia el servidor de desarrollo de Vite.     |
-| `npm run build`   | Genera la versión de producción.              |
-| `npm run preview` | Previsualiza la versión de producción.        |
-| `npm run lint`    | Revisa el código con oxlint.                  |
+| Script            | Description                         |
+| ----------------- | ----------------------------------- |
+| `npm run dev`     | Starts the Vite development server. |
+| `npm run build`   | Generates the production build.     |
+| `npm run preview` | Previews the production build.      |
+| `npm run lint`    | Checks the code with oxlint.        |
 
-### 4. Acceder al panel de administración
+### 4. Access the admin panel
 
-Con ambos servidores en marcha, entrar en `http://localhost:5173/admin/login` e iniciar sesión con el email y la contraseña definidos en `ADMIN_EMAIL` y `ADMIN_PASSWORD`.
+With both servers running, go to `http://localhost:5173/admin/login` and log in with the email and password defined in `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
 
 ---
 
-## Rutas del frontend
+## Frontend Routes
 
-### Páginas públicas
+### Public pages
 
-| Ruta            | Descripción                  |
-| --------------- | ---------------------------- |
-| `/`             | Página principal.            |
-| `/category/:id` | Página de una categoría.     |
-| `/project/:id`  | Página de un proyecto.       |
-| `/about`        | Sobre mí.                    |
-| `/contact`      | Contacto.                    |
+| Route           | Description    |
+| --------------- | -------------- |
+| `/`             | Home page.     |
+| `/category/:id` | Category page. |
+| `/project/:id`  | Project page.  |
+| `/about`        | About me.      |
+| `/contact`      | Contact.       |
 
-### Panel de administración
+### Admin panel
 
-Todas las rutas, excepto el inicio de sesión, están protegidas y requieren haber iniciado sesión.
+All routes except login are protected and require being logged in.
 
-| Ruta                          | Descripción                             |
-| ----------------------------- | --------------------------------------- |
-| `/admin/login`                | Inicio de sesión.                       |
-| `/admin/dashboard`            | Panel principal.                        |
-| `/admin/site-settings/edit`   | Edición de la configuración del sitio.  |
-| `/admin/projects/:id`         | Vista de un proyecto.                   |
-| `/admin/projects/new`         | Creación de un proyecto.                |
-| `/admin/projects/:id/edit`    | Edición de un proyecto.                 |
-| `/admin/categories/:id`       | Vista de una categoría.                 |
-| `/admin/categories/create`    | Creación de una categoría.              |
-| `/admin/categories/:id/edit`  | Edición de una categoría.               |
+| Route                        | Description         |
+| ---------------------------- | ------------------- |
+| `/admin/login`               | Login.              |
+| `/admin/dashboard`           | Main dashboard.     |
+| `/admin/site-settings/edit`  | Edit site settings. |
+| `/admin/projects/:id`        | View a project.     |
+| `/admin/projects/new`        | Create a project.   |
+| `/admin/projects/:id/edit`   | Edit a project.     |
+| `/admin/categories/:id`      | View a category.    |
+| `/admin/categories/create`   | Create a category.  |
+| `/admin/categories/:id/edit` | Edit a category.    |
 
-Cualquier otra ruta muestra la página 404.
+Any other route shows the 404 page.
 
 ---
 
 ## API
 
-### Autenticación
+### Authentication
 
-| Método | Ruta          | Protegida | Descripción                              |
-| ------ | ------------- | --------- | ---------------------------------------- |
-| POST   | `/auth/login` | No        | Inicia sesión y devuelve un token JWT.   |
-| GET    | `/auth/me`    | Sí        | Devuelve los datos del usuario actual.   |
+| Method | Route         | Protected | Description                      |
+| ------ | ------------- | --------- | -------------------------------- |
+| POST   | `/auth/login` | No        | Logs in and returns a JWT token. |
+| GET    | `/auth/me`    | Yes       | Returns the current user's data. |
 
-### Proyectos
+### Projects
 
-| Método | Ruta             | Protegida | Descripción                                |
-| ------ | ---------------- | --------- | ------------------------------------------ |
-| GET    | `/projects`      | No        | Obtiene todos los proyectos.               |
-| GET    | `/projects/:id`  | No        | Obtiene un proyecto específico.            |
-| POST   | `/projects`      | Sí        | Crea un proyecto.                          |
-| PUT    | `/projects/:id`  | Sí        | Actualiza un proyecto.                     |
-| PATCH  | `/projects/:id`  | Sí        | Cambia el orden (aún no utilizado en el frontend). |
-| DELETE | `/projects/:id`  | Sí        | Elimina un proyecto.                       |
+| Method | Route           | Protected | Description                                       |
+| ------ | --------------- | --------- | ------------------------------------------------- |
+| GET    | `/projects`     | No        | Gets all projects.                                |
+| GET    | `/projects/:id` | No        | Gets a specific project.                          |
+| POST   | `/projects`     | Yes       | Creates a project.                                |
+| PUT    | `/projects/:id` | Yes       | Updates a project.                                |
+| PATCH  | `/projects/:id` | Yes       | Changes the order (not yet used in the frontend). |
+| DELETE | `/projects/:id` | Yes       | Deletes a project.                                |
 
-Los campos de archivo aceptados al crear o editar un proyecto son `thumbnail` (1 imagen) e `images` (hasta 20 imágenes).
+The file fields accepted when creating or editing a project are `thumbnail` (1 image) and `images` (up to 20 images).
 
-### Categorías
+### Categories
 
-| Método | Ruta               | Protegida | Descripción                                |
-| ------ | ------------------ | --------- | ------------------------------------------ |
-| GET    | `/categories`      | No        | Obtiene todas las categorías.              |
-| GET    | `/categories/:id`  | No        | Obtiene una categoría específica.          |
-| POST   | `/categories`      | Sí        | Crea una categoría.                        |
-| PUT    | `/categories/:id`  | Sí        | Actualiza una categoría.                   |
-| PATCH  | `/categories/:id`  | Sí        | Cambia el orden (aún no utilizado en el frontend). |
-| DELETE | `/categories/:id`  | Sí        | Elimina una categoría.                     |
+| Method | Route             | Protected | Description                                       |
+| ------ | ----------------- | --------- | ------------------------------------------------- |
+| GET    | `/categories`     | No        | Gets all categories.                              |
+| GET    | `/categories/:id` | No        | Gets a specific category.                         |
+| POST   | `/categories`     | Yes       | Creates a category.                               |
+| PUT    | `/categories/:id` | Yes       | Updates a category.                               |
+| PATCH  | `/categories/:id` | Yes       | Changes the order (not yet used in the frontend). |
+| DELETE | `/categories/:id` | Yes       | Deletes a category.                               |
 
-El campo de archivo aceptado al crear o editar una categoría es `thumbnail` (1 imagen).
+The file field accepted when creating or editing a category is `thumbnail` (1 image).
 
-### Configuración del sitio
+### Site Settings
 
-| Método | Ruta        | Protegida | Descripción                           |
-| ------ | ----------- | --------- | ------------------------------------- |
-| GET    | `/settings` | No        | Obtiene la configuración del sitio.   |
-| PATCH  | `/settings` | Sí        | Actualiza la configuración del sitio. |
+| Method | Route       | Protected | Description                |
+| ------ | ----------- | --------- | -------------------------- |
+| GET    | `/settings` | No        | Gets the site settings.    |
+| PATCH  | `/settings` | Yes       | Updates the site settings. |
 
-### Formato de las peticiones
+### Request Format
 
-- Las peticiones que incluyen imágenes (proyectos y categorías) usan `multipart/form-data` mediante `FormData`.
-- El resto de peticiones (inicio de sesión y configuración) usan JSON.
-- Las rutas protegidas requieren la cabecera `Authorization: Bearer <token>`.
+- Requests that include images (projects and categories) use `multipart/form-data` via `FormData`.
+- All other requests (login and settings) use JSON.
+- Protected routes require the header `Authorization: Bearer <token>`.
 
 ---
 
-## Subida de imágenes
+## Image Upload
 
 ```text
 Frontend (FormData)
     ↓
-Multer (recibe los archivos)
+Multer (receives the files)
     ↓
-Cloudinary (almacena las imágenes)
+Cloudinary (stores the images)
     ↓
-URL de la imagen
+Image URL
     ↓
-MongoDB (se guarda junto con los datos del proyecto o la categoría)
+MongoDB (saved along with the project or category data)
 ```
 
 ---
 
-## Autenticación y autorización
+## Authentication and Authorization
 
-El sistema utiliza **JWT** para gestionar las sesiones:
+The system uses **JWT** to manage sessions:
 
-1. El administrador inicia sesión con su email y contraseña (`POST /auth/login`).
-2. El servidor comprueba las credenciales (la contraseña está cifrada con **bcrypt**) y devuelve un token JWT junto con los datos del usuario.
-3. El frontend guarda el token y el usuario en `localStorage` y en un contexto de React (`AuthContext`).
-4. En cada petición protegida, el frontend envía el token en la cabecera `Authorization`.
-5. En el backend, el middleware `authorization` verifica el token y el middleware `requireAdmin` comprueba que el usuario tenga el rol de administrador.
+1. The administrator logs in with their email and password (`POST /auth/login`).
+2. The server checks the credentials (the password is encrypted with **bcrypt**) and returns a JWT token along with the user's data.
+3. The frontend stores the token and the user in `localStorage` and in a React context (`AuthContext`).
+4. On every protected request, the frontend sends the token in the `Authorization` header.
+5. On the backend, the `authorization` middleware verifies the token and the `requireAdmin` middleware checks that the user has the admin role.
 
-En el frontend, el componente `ProtectedRoute` protege las rutas del panel de administración.
+On the frontend, the `ProtectedRoute` component protects the admin panel routes.
 
 ---
 
 ## Middleware
 
-| Middleware      | Descripción                                                              |
-| --------------- | ------------------------------------------------------------------------ |
-| `helmet`        | Añade cabeceras HTTP de seguridad.                                       |
-| `cors`          | Permite peticiones desde otros orígenes (habilitado para cualquier origen). |
-| `express.json`  | Procesa los cuerpos de las peticiones en formato JSON.                   |
-| `logger`        | Registra las peticiones realizadas al servidor.                          |
-| `authorization` | Verifica el token JWT.                                                   |
-| `requireAdmin`  | Comprueba que el usuario sea administrador.                              |
-| `upload`        | Configuración de Multer para recibir archivos.                           |
-| `notFound`      | Gestiona las rutas que no existen (404).                                 |
-| `serverError`   | Gestiona los errores internos del servidor (500).                        |
+| Middleware      | Description                                            |
+| --------------- | ------------------------------------------------------ |
+| `helmet`        | Adds security HTTP headers.                            |
+| `cors`          | Allows cross-origin requests (enabled for any origin). |
+| `express.json`  | Parses JSON request bodies.                            |
+| `logger`        | Logs requests made to the server.                      |
+| `authorization` | Verifies the JWT token.                                |
+| `requireAdmin`  | Checks that the user is an administrator.              |
+| `upload`        | Multer configuration for receiving files.              |
+| `notFound`      | Handles routes that don't exist (404).                 |
+| `serverError`   | Handles internal server errors (500).                  |
 
 ---
 
-## Pruebas con Postman
+## Testing with Postman
 
-La API puede probarse con **Postman**. Las pruebas incluyen operaciones CRUD de proyectos, categorías y configuración, además de la autenticación.
+The API can be tested with **Postman**. The tests cover CRUD operations for projects, categories and settings, as well as authentication.
 
-Para las rutas protegidas:
+For protected routes:
 
-1. Hacer `POST /auth/login` con `email` y `password` en el cuerpo (JSON).
-2. Copiar el token recibido.
-3. En la petición protegida, añadir la cabecera `Authorization: Bearer <token>`.
+1. Send `POST /auth/login` with `email` and `password` in the body (JSON).
+2. Copy the token you receive.
+3. In the protected request, add the header `Authorization: Bearer <token>`.
 
-Ejemplo para crear una categoría con una imagen (`multipart/form-data`):
+Example of creating a category with an image (`multipart/form-data`):
 
-| Campo          | Tipo |
+| Field          | Type |
 | -------------- | ---- |
 | `name`         | Text |
 | `description`  | Text |
@@ -449,52 +449,52 @@ Ejemplo para crear una categoría con una imagen (`multipart/form-data`):
 
 ---
 
-## Despliegue
+## Deployment
 
-El backend y el frontend se despliegan como dos proyectos independientes en **Vercel**.
+The backend and frontend are deployed as two separate projects on **Vercel**.
 
 ### Backend
 
-1. Subir el proyecto a GitHub.
-2. En Vercel, importar el repositorio y seleccionar la carpeta `backend` como directorio raíz (_Root Directory_).
-3. Añadir las variables de entorno: `MONGO_URI`, `JWT_SECRET`, `CLOUDINARY_URL` (y `ADMIN_NAME`, `ADMIN_EMAIL` y `ADMIN_PASSWORD` si se va a ejecutar el seed contra esa base de datos).
-4. Realizar el despliegue.
-5. Comprobar que la API responde, por ejemplo en `https://tu-api.vercel.app/projects`.
+1. Push the project to GitHub.
+2. In Vercel, import the repository and select the `backend` folder as the _Root Directory_.
+3. Add the environment variables: `MONGO_URI`, `JWT_SECRET`, `CLOUDINARY_URL` (and `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` if you plan to run the seed against that database).
+4. Deploy.
+5. Check that the API responds, for example at `https://your-api.vercel.app/projects`.
 
-En Vercel, el archivo `api/index.js` exporta la aplicación de Express como función serverless. El archivo `server.js` solo se usa en desarrollo local.
+On Vercel, the `api/index.js` file exports the Express app as a serverless function. The `server.js` file is only used for local development.
 
 ### Frontend
 
-1. En Vercel, importar el mismo repositorio y seleccionar la carpeta `frontend` como directorio raíz.
-2. Añadir la variable de entorno:
+1. In Vercel, import the same repository and select the `frontend` folder as the root directory.
+2. Add the environment variable:
 
 ```env
-VITE_API_URL=https://tu-api.vercel.app
+VITE_API_URL=https://your-api.vercel.app
 ```
 
-3. Realizar el despliegue.
+3. Deploy.
 
-El archivo `frontend/vercel.json` redirige todas las rutas a `index.html`, lo que permite que React Router funcione al recargar la página o al entrar directamente en una ruta como `/admin/login`.
+The `frontend/vercel.json` file redirects all routes to `index.html`, which allows React Router to work when reloading the page or entering a route like `/admin/login` directly.
 
-> Las variables `VITE_` se incorporan en el momento de la compilación, por lo que hay que volver a desplegar el frontend después de cambiarlas.
-
----
-
-## Desarrollo local y producción
-
-| Entorno    | `VITE_API_URL`                  |
-| ---------- | ------------------------------- |
-| Local      | `http://localhost:3000`         |
-| Producción | `https://tu-api.vercel.app`     |
-
-De esta manera la URL de la API cambia entre entornos sin modificar el código del frontend.
+> `VITE_` variables are baked in at build time, so the frontend must be redeployed after changing them.
 
 ---
 
-## Notas importantes
+## Local Development vs. Production
 
-- No subir nunca el archivo `.env` al repositorio.
-- No incluir las claves de Cloudinary ni el `JWT_SECRET` directamente en el código.
-- Reiniciar el servidor de Vite después de modificar las variables de entorno.
-- No establecer manualmente la cabecera `Content-Type` cuando se utiliza `FormData`, ya que el navegador genera automáticamente el `boundary` necesario para `multipart/form-data`.
-- El script de seed solo debe ejecutarse una vez para crear el administrador.
+| Environment | `VITE_API_URL`                |
+| ----------- | ----------------------------- |
+| Local       | `http://localhost:3000`       |
+| Production  | `https://your-api.vercel.app` |
+
+This way the API URL changes between environments without modifying the frontend code.
+
+---
+
+## Important Notes
+
+- Never push the `.env` file to the repository.
+- Don't include the Cloudinary keys or the `JWT_SECRET` directly in the code.
+- Restart the Vite server after modifying environment variables.
+- Don't manually set the `Content-Type` header when using `FormData`, since the browser automatically generates the `boundary` required for `multipart/form-data`.
+- The seed script should only be run once to create the administrator.
