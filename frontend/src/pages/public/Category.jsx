@@ -2,7 +2,7 @@ import { useCategory } from "@/hooks/useCategory";
 import ProjectCard from "@/components/public/ProjectCard";
 import { useProjects } from "@/hooks/useProjects";
 import { useParams } from "react-router-dom";
-import { BackButton } from "@/components/public/Backbutton"
+import BackButton from "@/components/public/Backbutton"
 
 // Vista de una categoría
 function Category() {
@@ -26,20 +26,16 @@ function Category() {
   return (
     <>
       <div className="mx-auto max-w-4xl px-6 py-16">
-        <header className="mb-16">
-          {/* Return button */}
-          <div>
-            <BackButton to="/">Home</BackButton>
-            {/* category content */}
-          </div>
-          {/* Info de la categoría */}
-          <h1 className="mb-2 text-5xl font-black tracking-tight sm:text-7xl">
-            {category?.name}
-          </h1>
-          <h2 className="mb-8 text-lg font-light tracking-wide text-gray-400">
-            {category?.description}
-          </h2>
-        </header>
+      <header className="mb-16">
+        <BackButton to="/">Home</BackButton>
+
+        <h1 className="mb-2 text-5xl font-black tracking-tight sm:text-7xl">
+          {category?.name}
+        </h1>
+        <h2 className="mb-8 text-lg font-light tracking-wide text-gray-400">
+          {category?.description}
+        </h2>
+      </header>
 
         {/* Renderiza las targetas de los proyectos */}
         <div className="flex flex-col gap-20">
