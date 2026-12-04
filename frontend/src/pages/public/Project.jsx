@@ -10,8 +10,8 @@ function ProjectView() {
   const { project, loading, error } = useProject(id);
 
   // Manega estados de carga, error
-  if (loading) return <p>Cargando...</p>;
-  if (error) return <p>Algo no ha funcionado.</p>;
+  if (loading) return <p>Loading...</p>;
+  if (error) return <p>Something went wrong.</p>;
 
   return (
     <>
