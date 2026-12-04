@@ -3,9 +3,9 @@ import FlickerLink from "@/components/public/FlickerLink";
 
 // Enlaces para la navigación
 const links = [
-  { to: "/", label: "TRABAJOS" },
-  { to: "/about", label: "SOBRE MÍ" },
-  { to: "/contact", label: "CONTACTO" },
+  { to: "/", label: "WORKS" },
+  { to: "/about", label: "ABOUT ME" },
+  { to: "/contact", label: "CONTACT" },
 ];
 
 function NavBar() {

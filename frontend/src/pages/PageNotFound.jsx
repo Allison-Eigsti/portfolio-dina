@@ -1,5 +1,5 @@
 function PageNotFound() {
-  return <p>404: No se encuentra esta página.</p>;
+  return <p>404: Page not found.</p>;
 }
 
 export default PageNotFound;

@@ -6,8 +6,8 @@ function About() {
   const { settings, settingsLoading, settingsError } = useSettings();
 
   // Maneja estados de carga, error
-  if (settingsLoading) return <p>Cargando...</p>;
-  if (settingsError) return <p>Algo ha fallado.</p>;
+  if (settingsLoading) return <p>Loading...</p>;
+  if (settingsError) return <p>Something went wrong.</p>;
 
 
   // Guarda en un variable las detalles de "about" de la config

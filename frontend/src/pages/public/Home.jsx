@@ -44,7 +44,7 @@ function Home() {
 
       {/* Título */}
       <h1 className="text-[6vw] font-black text-gray-300 tracking-wide leading-[1.05]">
-        HOLA, SOY
+        HELLO, I AM
         <br />
         <span className="font-black text-gray-900">DINA ABOUELELLA</span>
       </h1>
