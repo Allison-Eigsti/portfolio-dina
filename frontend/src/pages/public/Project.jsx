@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useProject } from "@/hooks/useProject";
+import BackButton from "@/components/public/Backbutton";
 
 // Página de la vista de un proyecto
 function ProjectView() {
@@ -16,6 +17,7 @@ function ProjectView() {
     <>
       <div className="mx-auto max-w-6xl px-8 py-16">
         <header className="mb-16">
+          <BackButton to={`/category/${project.category}`}>Back</BackButton>
           <h1 className="text-5xl font-black tracking-tight sm:text-7xl">
             {project.title}
           </h1>
